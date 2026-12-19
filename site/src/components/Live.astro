@@ -1,0 +1,23 @@
+---
+// A live scene inside a docs page, using the web component.
+interface Props {
+  preset?: "green-light" | "drizzle" | "downpour" | "mist";
+  height?: string;
+}
+const { preset = "green-light", height = "22rem" } = Astro.props;
+---
+
+<pier-light preset={preset} class="live" style={`height:${height}`} alt="A live example of the effect."
+></pier-light>
+
+<style>
+  .live {
+    border-radius: 0.75rem;
+    background: #031012;
+    margin: 1.5rem 0;
+  }
+</style>
+
+<script>
+  import "pierlight/element";
+</script>

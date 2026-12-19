@@ -1,0 +1,27 @@
+---
+import DemoPage from "../../components/DemoPage.astro";
+---
+
+<DemoPage title="City in a storm" caption="The downpour preset over a skyline drawn as a custom layer. The heading keeps the rain off it.">
+  <div id="city"></div>
+  <h1>Open late,<br />whatever the weather.</h1>
+</DemoPage>
+
+<style>
+  #city {
+    position: fixed;
+    inset: 0;
+  }
+  h1 {
+    position: fixed;
+    left: 8vw;
+    top: 14vh;
+    margin: 0;
+    font: 600 clamp(2rem, 5vw, 4rem) / 1.1 ui-sans-serif, system-ui, sans-serif;
+    color: #f2eee6;
+  }
+</style>
+
+<script>
+  import "../../demos/city.ts";
+</script>

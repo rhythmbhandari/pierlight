@@ -1,0 +1,42 @@
+---
+title: pierlight
+description: Rain, fog, a blinking light and ripples on water for any web page.
+template: splash
+hero:
+  tagline: Rain at three depths, drifting fog, a light that blinks across the water and rings where drops land. WebGL2 with a Canvas2D fallback, no dependencies.
+  actions:
+    - text: Get started
+      link: getting-started/
+      icon: right-arrow
+    - text: Open the playground
+      link: demos/playground/
+      variant: minimal
+---
+
+import Live from "../../components/Live.astro";
+import { Card, CardGrid } from "@astrojs/starlight/components";
+
+<Live height="26rem" />
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/pierlight"></script>
+<pier-light preset="green-light" style="position: fixed; inset: 0"></pier-light>
+```
+
+<CardGrid>
+  <Card title="One line, or full control" icon="rocket">
+    Drop in the web component, call one preset, or compose only the effects you use. Unused effects
+    are never bundled.
+  </Card>
+  <Card title="Light on the main thread" icon="seti:graphql">
+    Drop positions are worked out on the GPU from time alone. A full storm is a handful of draw
+    calls and well under a millisecond of JavaScript per frame.
+  </Card>
+  <Card title="Kind to visitors" icon="heart">
+    Follows reduced motion live, pauses when hidden or scrolled away, slows down when nobody is
+    there, and never flashes.
+  </Card>
+  <Card title="Fits between your own art" icon="puzzle">
+    Draw your own scenery as layers among the weather's depths, and keep rain off your text.
+  </Card>
+</CardGrid>

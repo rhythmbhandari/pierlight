@@ -1,0 +1,18 @@
+---
+import DemoPage from "../../components/DemoPage.astro";
+---
+
+<DemoPage title="Mist in the hills" caption="Two fog banks from the mist preset, with ridges drawn as custom layers between them.">
+  <div id="hills"></div>
+</DemoPage>
+
+<style>
+  #hills {
+    position: fixed;
+    inset: 0;
+  }
+</style>
+
+<script>
+  import "../../demos/mist.ts";
+</script>

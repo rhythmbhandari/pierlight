@@ -1,0 +1,42 @@
+---
+import DemoPage from "../../components/DemoPage.astro";
+---
+
+<DemoPage title="Poster" caption="renderAt draws one exact moment. Pick a seed and a time, then save it as a PNG.">
+  <div class="wrap">
+    <div id="frame"></div>
+    <form>
+      <label>Time <input id="time" type="range" min="0" max="20000" step="10" value="2600" /></label>
+      <label>Seed <input id="seed" type="number" value="3" min="1" /></label>
+      <button id="save" type="button">Save PNG</button>
+    </form>
+  </div>
+</DemoPage>
+
+<style>
+  .wrap {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    gap: 1rem;
+    align-content: center;
+  }
+  #frame {
+    width: min(90vw, 1200px);
+    aspect-ratio: 1200 / 630;
+    background: #031012;
+  }
+  form {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    font: 14px ui-sans-serif, system-ui, sans-serif;
+  }
+  input[type="number"] {
+    width: 4rem;
+  }
+</style>
+
+<script>
+  import "../../demos/poster.ts";
+</script>

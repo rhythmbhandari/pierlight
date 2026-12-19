@@ -1,0 +1,63 @@
+---
+import DemoPage from "../../components/DemoPage.astro";
+---
+
+<DemoPage title="Drizzle on a landing page" caption="The drizzle preset behind a hero section, on a light background.">
+  <section id="hero">
+    <div class="copy">
+      <p class="eyebrow">Umbrella Co.</p>
+      <h1>Stay dry, look good.</h1>
+      <p>Canopies that open in one move and close without a fight.</p>
+      <a href="#">See the range</a>
+    </div>
+  </section>
+</DemoPage>
+
+<style is:global>
+  body {
+    background: #e9eef1 !important;
+    color: #1b2730 !important;
+  }
+  .caption {
+    color: rgba(27, 39, 48, 0.7) !important;
+  }
+</style>
+<style>
+  #hero {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(#f4f7f9, #d9e2e8);
+  }
+  .copy {
+    position: relative;
+    text-align: center;
+    max-width: 34rem;
+    padding: 2rem;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+  .eyebrow {
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    opacity: 0.6;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    margin: 0.3em 0;
+  }
+  a {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.8rem 1.4rem;
+    border-radius: 999px;
+    background: #1b2730;
+    color: #fff;
+    text-decoration: none;
+  }
+</style>
+
+<script>
+  import "../../demos/drizzle.ts";
+</script>

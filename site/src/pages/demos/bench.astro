@@ -1,0 +1,29 @@
+---
+import DemoPage from "../../components/DemoPage.astro";
+---
+
+<DemoPage title="Benchmark" caption="The full green light preset at 60 fps. Try ?renderer=canvas2d, ?density=2 or ?quality=0.">
+  <div id="bench"></div>
+  <pre id="hud">starting…</pre>
+</DemoPage>
+
+<style>
+  #bench {
+    position: fixed;
+    inset: 0;
+  }
+  #hud {
+    position: fixed;
+    left: 1rem;
+    top: 1rem;
+    margin: 0;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    background: rgba(0, 0, 0, 0.6);
+    font: 12px/1.5 ui-monospace, monospace;
+  }
+</style>
+
+<script>
+  import "../../demos/bench.ts";
+</script>

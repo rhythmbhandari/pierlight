@@ -1,0 +1,18 @@
+:root {
+  --sl-color-accent-low: #0b2a22;
+  --sl-color-accent: #3ddc97;
+  --sl-color-accent-high: #c9ffe4;
+}
+:root[data-theme="light"] {
+  --sl-color-accent-low: #d4f7e6;
+  --sl-color-accent: #0e8a57;
+  --sl-color-accent-high: #063d27;
+}
+.demo-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background: #031012;
+}

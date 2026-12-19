@@ -13,7 +13,7 @@
     "test:visual": "pnpm --filter pierlight test:visual",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
-    "typecheck": "pnpm -r typecheck",
+    "typecheck": "pnpm --filter pierlight typecheck",
     "size": "pnpm --filter pierlight size",
     "check": "pnpm --filter pierlight check",
     "changeset": "changeset",
