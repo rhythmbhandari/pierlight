@@ -11,7 +11,8 @@ Releases go to npm from GitHub Actions with [trusted publishing](https://docs.np
    cd packages/pierlight && npm publish --access public
    ```
 3. On npmjs.com, open the package's settings, add a trusted publisher: GitHub Actions, repository `rhythmbhandari/pierlight`, workflow `release.yml`.
-4. In the repository settings, under Pages, set the source to GitHub Actions so the docs deploy.
+4. In the repository settings, under Secrets and variables › Actions › Variables, add `RELEASE_ENABLED` with the value `true`. Until then the release workflow does nothing.
+5. In the repository settings, under Pages, set the source to GitHub Actions so the docs deploy.
 
 ## Every release
 
