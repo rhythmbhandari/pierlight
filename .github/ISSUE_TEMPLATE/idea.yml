@@ -1,0 +1,10 @@
+name: Idea
+description: A new effect, option or improvement
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like, and what is it for?
+    validations:
+      required: true
