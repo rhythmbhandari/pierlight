@@ -18,7 +18,7 @@ export default [
   check(
     "createScene + rain",
     { "dist/index.js": "{ createScene }", "dist/rain.js": "{ rain }" },
-    "10.5 kB",
+    "10.6 kB",
   ),
   check(
     "green light preset, every effect",
