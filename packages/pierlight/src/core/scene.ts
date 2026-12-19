@@ -8,7 +8,7 @@ import { browserEnvironment, type Environment } from "./env.js";
 import { Emitter } from "./events.js";
 import { LADDER, QualityController, type QualityLevel } from "./quality.js";
 import { Pacer, sharedLoop, type FrameLoop, type LoopClient } from "./scheduler.js";
-import { ZoneTracker, type AvoidTarget } from "./zones.js";
+import type { AvoidTarget, ZoneTracker } from "./zones.js";
 
 export type Motion = "auto" | "full" | "reduced";
 
@@ -106,6 +106,7 @@ const DEFAULTS: SceneSettings = {
 };
 
 const SETTING_KEYS = new Set(Object.keys(DEFAULTS));
+const NO_ZONES: readonly Zone[] = [];
 
 function checkSettings(s: SceneSettings): void {
   if (!DEV) return;
@@ -175,7 +176,9 @@ class WeatherScene implements Scene, LoopClient {
   readonly #events = new Emitter<SceneEvents>();
   readonly #pacer = new Pacer();
   readonly #quality: QualityController;
-  #zones: ZoneTracker;
+  /** Loaded only once something is to be avoided. */
+  #zones: ZoneTracker | null = null;
+  #zonesLoading: Promise<void> | null = null;
   #created: boolean;
   #backend: Renderer | null = null;
   #layers: PlacedLayer[] = [];
@@ -226,8 +229,6 @@ class WeatherScene implements Scene, LoopClient {
       this.#events.emit("quality", { index, level });
     });
     if (settings.quality !== "auto") this.#quality.pin(settings.quality);
-    this.#zones = new ZoneTracker(canvas);
-    this.#zones.set(settings.avoid);
 
     const seed = options.seed ?? 1;
     this.effects.forEach((effect, i) => {
@@ -241,7 +242,8 @@ class WeatherScene implements Scene, LoopClient {
     this.#cleanup.push(this.#events.on("light", (s) => this.#writeLevel(s.level)));
 
     this.#observe();
-    this.ready = this.#init().then(() => this as Scene);
+    const zones = this.#trackZones();
+    this.ready = Promise.all([this.#init(), zones]).then(() => this as Scene);
     this.ready.catch((error: unknown) => this.#events.emit("error", { error }));
   }
 
@@ -312,7 +314,7 @@ class WeatherScene implements Scene, LoopClient {
     this.#loop.delete(this);
     if (this.#pendingDraw) this.#env.cancelFrame(this.#pendingDraw);
     for (const off of this.#cleanup) off();
-    this.#zones.dispose();
+    this.#zones?.dispose();
     this.#disposeLayers();
     if (this.#backend?.kind === "webgl2") {
       const gl = (this.#backend as GLRenderer).gl;
@@ -432,9 +434,10 @@ class WeatherScene implements Scene, LoopClient {
     old.replaceWith(fresh);
     for (const { name, value } of [...old.attributes]) fresh.setAttribute(name, value);
     this.canvas = fresh;
-    this.#zones.dispose();
-    this.#zones = new ZoneTracker(fresh);
-    this.#zones.set(this.#settings.avoid);
+    this.#zones?.dispose();
+    this.#zones = null;
+    this.#zonesLoading = null;
+    void this.#trackZones();
     this.#observeCanvas();
     return true;
   }
@@ -554,7 +557,7 @@ class WeatherScene implements Scene, LoopClient {
       this.#events.emit("resize", view);
       for (const e of this.effects) e.layout?.(view);
       for (const l of this.#layers) l.painter.resize?.(view);
-      this.#zones.invalidate();
+      this.#zones?.invalidate();
       this.#laidOut = view;
     }
     const still = this.#still;
@@ -562,7 +565,7 @@ class WeatherScene implements Scene, LoopClient {
       time,
       view,
       still,
-      zones: this.#zones.current() as readonly Zone[],
+      zones: (this.#zones?.current() ?? NO_ZONES) as readonly Zone[],
       detail: this.#quality.level.detail * (this.#env.saveData() ? 0.6 : 1),
     };
     const started = this.#env.now();
@@ -610,10 +613,25 @@ class WeatherScene implements Scene, LoopClient {
     this.#settings = next;
     if (next.quality !== before.quality)
       this.#quality.pin(next.quality === "auto" ? null : next.quality);
-    if (next.avoid !== before.avoid) this.#zones.set(next.avoid);
+    if (next.avoid !== before.avoid) void this.#trackZones();
     if (next.maxPixelRatio !== before.maxPixelRatio || next.quality !== before.quality)
       this.#measure();
     if (next.motion !== before.motion) this.#sync();
+  }
+
+  /** Keeps the avoid list up to date, loading the tracker the first time there's something to avoid. */
+  #trackZones(): Promise<void> {
+    if (this.#zones) {
+      this.#zones.set(this.#settings.avoid);
+      return Promise.resolve();
+    }
+    if (!this.#settings.avoid.length) return Promise.resolve();
+    return (this.#zonesLoading ??= import("./zones.js").then(({ ZoneTracker }) => {
+      if (this.#destroyed) return;
+      this.#zones = new ZoneTracker(this.canvas);
+      this.#zones.set(this.#settings.avoid);
+      this.#invalidate();
+    }));
   }
 
   #describe(): void {

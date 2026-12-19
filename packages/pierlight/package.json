@@ -54,7 +54,7 @@
     "test": "vitest run --project unit",
     "test:visual": "vitest run --project browser",
     "test:watch": "vitest --project unit",
-    "size": "size-limit",
+    "size": "size-limit && node scripts/first-load.mjs",
     "check": "publint && attw --pack . --profile esm-only",
     "prepublishOnly": "pnpm build"
   },

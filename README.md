@@ -2,7 +2,7 @@
 
 Rain, fog, a light that blinks slowly across the water, and rings where drops land. For any web page, in one line.
 
-WebGL2 with a Canvas2D fallback · no dependencies · about 10 kB for rain alone · follows reduced motion
+WebGL2 with a Canvas2D fallback · no dependencies · about 9 kB for rain alone · follows reduced motion
 
 **[Docs and live demos](https://pierlight.rhyb.dev/)** · [Playground](https://pierlight.rhyb.dev/demos/playground/)
 
