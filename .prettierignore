@@ -1,0 +1,5 @@
+dist
+pnpm-lock.yaml
+.astro
+.changeset/*.md
+**/__screenshots__

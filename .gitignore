@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+coverage/
+test-results/
+*.log
+.DS_Store
+packages/pierlight/test/visual/__screenshots__/**/*-actual.png
+packages/pierlight/test/visual/__screenshots__/**/*-diff.png
+.vitest/
