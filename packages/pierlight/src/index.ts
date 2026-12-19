@@ -6,6 +6,7 @@ export type {
   SceneOptions,
   ScenePatch,
   SceneSettings,
+  SceneStats,
 } from "./core/scene.js";
 export type { AvoidSpec, AvoidTarget } from "./core/zones.js";
 export type { Environment } from "./core/env.js";

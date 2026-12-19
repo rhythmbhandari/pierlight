@@ -58,6 +58,17 @@ export interface SceneEvents {
   error: { readonly error: unknown };
 }
 
+/** Live numbers for debugging and benchmarks. */
+export interface SceneStats {
+  /** Frames drawn per second, smoothed. */
+  readonly fps: number;
+  /** Main-thread milliseconds spent drawing a frame, smoothed. GPU time is not included. */
+  readonly drawMs: number;
+  /** The adaptive quality level, 0 (best) to 4. */
+  readonly quality: number;
+  readonly pixelRatio: number;
+}
+
 /** Effect options are keyed by the effect's name: `{ rain: { density: 0.4 } }`. */
 export type ScenePatch = Partial<SceneSettings> & { readonly [effectName: string]: unknown };
 
@@ -69,6 +80,7 @@ export interface Scene {
   readonly ready: Promise<Scene>;
   readonly effects: readonly Effect[];
   readonly paused: boolean;
+  readonly stats: SceneStats;
   /** The effect with this name (its kind unless you named it). */
   effect<E extends Effect = Effect>(name: string): E | undefined;
   /** Change scene settings or any effect's options, optionally gliding numbers and colours. */
@@ -179,6 +191,8 @@ class WeatherScene implements Scene, LoopClient {
   #lastFrame = NaN;
   #pendingDraw = 0;
   #lastLevel = -1;
+  #fps = 0;
+  #drawMs = 0;
   readonly #cleanup: (() => void)[] = [];
 
   constructor(target: HTMLCanvasElement | Element | string, options: SceneOptions) {
@@ -235,6 +249,15 @@ class WeatherScene implements Scene, LoopClient {
 
   get paused(): boolean {
     return this.#pausedAt !== null;
+  }
+
+  get stats(): SceneStats {
+    return {
+      fps: this.#fps,
+      drawMs: this.#drawMs,
+      quality: this.#quality.index,
+      pixelRatio: this.#view?.pixelRatio ?? 1,
+    };
   }
 
   effect<E extends Effect = Effect>(name: string): E | undefined {
@@ -310,8 +333,10 @@ class WeatherScene implements Scene, LoopClient {
     const idle = this.#loop.idleFor(now) > s.idleAfter;
     const fps = idle ? s.idleFps : s.fps;
     if (fps <= 0 || !this.#pacer.due(now, fps)) return;
-    if (!Number.isNaN(this.#lastFrame) && s.quality === "auto" && !idle) {
-      this.#quality.sample(now - this.#lastFrame, 1000 / fps);
+    if (!Number.isNaN(this.#lastFrame)) {
+      const gap = now - this.#lastFrame;
+      this.#fps += (1000 / Math.max(gap, 1) - this.#fps) * 0.1;
+      if (s.quality === "auto" && !idle) this.#quality.sample(gap, 1000 / fps);
     }
     this.#lastFrame = now;
     this.#draw(now - this.#start);
@@ -540,9 +565,11 @@ class WeatherScene implements Scene, LoopClient {
       zones: this.#zones.current() as readonly Zone[],
       detail: this.#quality.level.detail * (this.#env.saveData() ? 0.6 : 1),
     };
+    const started = this.#env.now();
     for (const e of this.effects) e.tick?.(frame);
     backend.begin();
     for (const l of this.#layers) l.painter.draw(l.index, frame);
+    this.#drawMs += (this.#env.now() - started - this.#drawMs) * 0.1;
   }
 
   /** Draw once soon, when the loop isn't already drawing every frame. */
