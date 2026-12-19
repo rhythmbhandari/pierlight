@@ -32,6 +32,11 @@ Screenshot tests render fixed moments (a set seed and time) on both renderers an
 - Keep anything that runs every frame free of allocations where you reasonably can.
 - New options need a default, a check with a readable message, a docs entry and a test.
 
+## Branches
+
+- `development` is where work lands. Open pull requests against it.
+- `main` is what's released. It only changes through a pull request from `development`, squash merged, once CI passes.
+
 ## Changes and releases
 
 Add a changeset to any pull request that changes the package:
