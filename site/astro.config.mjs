@@ -1,11 +1,11 @@
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 
-// Served from GitHub Pages at /pierlight/; set SITE_BASE=/ to serve from a root domain.
-const base = process.env.SITE_BASE ?? "/pierlight/";
+// Served from GitHub Pages at pierlight.rhyb.dev; set SITE_BASE to serve from a sub-path.
+const base = process.env.SITE_BASE ?? "/";
 
 export default defineConfig({
-  site: "https://rhythmbhandari.github.io",
+  site: "https://pierlight.rhyb.dev",
   base,
   integrations: [
     starlight({
