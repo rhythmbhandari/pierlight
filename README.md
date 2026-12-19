@@ -4,7 +4,7 @@ Rain, fog, a light that blinks slowly across the water, and rings where drops la
 
 WebGL2 with a Canvas2D fallback · no dependencies · about 10 kB for rain alone · follows reduced motion
 
-**[Docs and live demos](https://rhythmbhandari.github.io/pierlight/)** · [Playground](https://rhythmbhandari.github.io/pierlight/demos/playground/)
+**[Docs and live demos](https://pierlight.rhyb.dev/)** · [Playground](https://pierlight.rhyb.dev/demos/playground/)
 
 ![The green light: rain and fog over a pier at night, a green light blinking across the water](site/public/readme.jpg)
 
@@ -87,7 +87,7 @@ scene.on("light", ({ level, x, y }) => {
 
 ## How it works
 
-Every drop's position is a closed-form function of how far the rain has fallen, computed on the GPU, so a frame costs the same after an hour as after a second and the main thread does almost nothing. Drops start on a low-discrepancy sequence, so any density is evenly spread; ripples are placed by Poisson-disc sampling; fog is domain-warped noise at quarter resolution. More in [how it works](https://rhythmbhandari.github.io/pierlight/reference/how-it-works/).
+Every drop's position is a closed-form function of how far the rain has fallen, computed on the GPU, so a frame costs the same after an hour as after a second and the main thread does almost nothing. Drops start on a low-discrepancy sequence, so any density is evenly spread; ripples are placed by Poisson-disc sampling; fog is domain-warped noise at quarter resolution. More in [how it works](https://pierlight.rhyb.dev/reference/how-it-works/).
 
 ## Browser support
 

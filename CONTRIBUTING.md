@@ -9,7 +9,7 @@ You need Node 22.14 or later and pnpm (`corepack enable` gets you the right vers
 ```sh
 pnpm install
 pnpm build        # the library
-pnpm dev          # the docs site and demos, at http://localhost:4321/pierlight/
+pnpm dev          # the docs site and demos, at http://localhost:4321/
 ```
 
 ## Checks
