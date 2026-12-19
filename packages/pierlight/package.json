@@ -1,0 +1,74 @@
+{
+  "name": "pierlight",
+  "version": "0.0.0",
+  "description": "Rain, fog, a blinking light and ripples on water for any web page. WebGL2 with a Canvas2D fallback, no dependencies.",
+  "keywords": [
+    "rain",
+    "fog",
+    "weather",
+    "canvas",
+    "webgl",
+    "webgl2",
+    "particles",
+    "animation",
+    "background",
+    "web-component",
+    "react"
+  ],
+  "license": "MIT",
+  "author": "Rhythm Bhandari (https://rhyb.dev)",
+  "homepage": "https://github.com/rhythmbhandari/pierlight#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rhythmbhandari/pierlight.git",
+    "directory": "packages/pierlight"
+  },
+  "bugs": "https://github.com/rhythmbhandari/pierlight/issues",
+  "type": "module",
+  "sideEffects": [
+    "./dist/element.js",
+    "./dist/pierlight.iife.js"
+  ],
+  "exports": {
+    ".": "./dist/index.js",
+    "./rain": "./dist/rain.js",
+    "./fog": "./dist/fog.js",
+    "./light": "./dist/light.js",
+    "./ripples": "./dist/ripples.js",
+    "./layer": "./dist/layer.js",
+    "./presets": "./dist/presets.js",
+    "./element": "./dist/element.js",
+    "./react": "./dist/react.js",
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/pierlight.iife.js",
+  "jsdelivr": "./dist/pierlight.iife.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown && node scripts/iife.mjs",
+    "dev": "tsdown --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --project unit",
+    "test:visual": "vitest run --project browser",
+    "test:watch": "vitest --project unit",
+    "size": "size-limit",
+    "check": "publint && attw --pack . --profile esm-only",
+    "prepublishOnly": "pnpm build"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "magic-string": "^1.5.1",
+    "react": "^19"
+  }
+}
