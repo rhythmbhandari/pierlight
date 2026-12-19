@@ -1,6 +1,6 @@
 {
   "name": "pierlight",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Rain, fog, a blinking light and ripples on water for any web page. WebGL2 with a Canvas2D fallback, no dependencies.",
   "keywords": [
     "rain",
